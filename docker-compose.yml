@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: disasterforge_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-disasterforge}
+      POSTGRES_USER: ${DATABASE_USER:-postgres}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-postgres_dev_password_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USER:-postgres} -d ${DATABASE_NAME:-disasterforge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  disasterforge-api:
+    build:
+      context: ./services/disasterforge-api
+      dockerfile: Dockerfile
+    container_name: disasterforge_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=${APP_ENV:-development}
+      - APP_VERSION=${APP_VERSION:-0.1.0}
+      - DATABASE_HOST=db
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=${DATABASE_NAME:-disasterforge}
+      - DATABASE_USER=${DATABASE_USER:-postgres}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-postgres_dev_password_change_me}
+      - DATABASE_URL=postgresql+asyncpg://${DATABASE_USER:-postgres}:${DATABASE_PASSWORD:-postgres_dev_password_change_me}@db:5432/${DATABASE_NAME:-disasterforge}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./services/disasterforge-api:/app
+
+volumes:
+  pgdata:
+    driver: local

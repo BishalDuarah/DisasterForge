@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Node / React (Vite)
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+.vite-inspect
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Local database backups
+/backups/
+*.dump
+*.bak
+*.backup
+
+# Generated application workspaces
+/services/disasterforge-api/generation_workspaces/
+/services/disasterforge-api/workspaces/
+
+# Logs and crash dumps
+*.log
+*.stackdump
+
+# Private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Docker
+.docker/
+# Avoid ignoring docker-compose.yml or docker-compose.override.yml
+# but ignore database volume contents if mapped locally
+pgdata/
+
+# OS-specific
+Thumbs.db
+Desktop.ini
+.DS_Store
